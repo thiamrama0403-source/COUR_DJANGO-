@@ -1,0 +1,100 @@
+
+
+    body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: #F4F7FA;
+        color: #263746;
+        margin: 0;
+        padding: 40px 20px;
+    }
+
+    /* CONTENEUR PRINCIPAL */
+    .container {
+        max-width: 850px;
+        margin: 0 auto;
+        background: white;
+        padding: 35px;
+        border-radius: 14px;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+    }
+
+    /* TITRE */
+    h1 {
+        color: #123B52;
+        font-size: 27px;
+        margin-bottom: 25px;
+        border-bottom: 3px solid #087F8C;
+        padding-bottom: 15px;
+    }
+
+    /* LISTE */
+    ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    /* ELEMENTS */
+    li {
+        background: #F8FAFC;
+        border: 1px solid #E5EAF0;
+        border-left: 4px solid #087F8C;
+        padding: 16px 20px;
+        margin-bottom: 12px;
+        border-radius: 7px;
+        font-size: 15px;
+        transition: all 0.25s ease;
+    }
+
+     /* image */
+    .image {
+        max-width: 10%;
+        height: auto;
+        margin-bottom: 20px;
+    }
+     /* nav */
+     .navbar {
+        background: #263746;
+        padding: 15px 20px;
+     }
+
+     .navbar ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+     }
+
+     
+     .navbar li {
+        margin-right: 20px;
+     }
+
+     .navbar a{
+        color: rgb(60, 20, 181);
+        text-decoration: none;
+        font-weight: bold
+     }
+
+    /* SURVOL */
+    li:hover {
+        background: #EAF5F5;
+        border-left-color: #123B52;
+        transform: translateX(5px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+        body {
+            padding: 15px;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 22px;
+        }
+    }
