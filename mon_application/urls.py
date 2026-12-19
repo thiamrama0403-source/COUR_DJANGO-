@@ -8,4 +8,6 @@ urlpatterns = [
     path('detail_etablissement/<int:id>/', views.detail_etablissement, name='detail_etablissement'),
     path('creer_etablissement/', views.creer_etablissement, name='creer_etablissement'),
     path('carte/', views.carte, name='carte'),
+    path('api/etablissements/', views.api_etablissements, name='api_etablissements'),
+    path('api/communes/', views.api_communes, name='api_communes'),
 ]

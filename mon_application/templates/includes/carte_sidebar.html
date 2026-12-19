@@ -1,0 +1,33 @@
+<aside class="panel">
+  <div class="panel-section">
+    <h2>Filtres par type</h2>
+    <ul class="filter-list" id="category-filters">
+      {% for cat in categories %}
+      <li>
+        <label>
+          <input type="checkbox" class="cat-filter" value="{{ cat.id }}" checked>
+          <span class="swatch" data-cat-id="{{ cat.id }}"></span>
+          <span class="cat-name">{{ cat.nom }}</span>
+          <span class="count-badge" id="count-cat-{{ cat.id }}">0</span>
+        </label>
+      </li>
+      {% empty %}
+      <li class="empty-state">Aucune cat?gorie disponible.</li>
+      {% endfor %}
+    </ul>
+    {% if categories %}
+    <div class="filter-actions">
+      <button type="button" class="btn-filter" id="btn-all">Tout afficher</button>
+      <button type="button" class="btn-filter" id="btn-none">Tout masquer</button>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="panel-section">
+    <h2>L?gende</h2>
+    <ul class="legend-list">
+      <li><span class="swatch swatch-commune"></span> Limite de commune</li>
+      <li><span class="swatch" style="background:#6c757d;"></span> ?tablissement (couleur par type)</li>
+    </ul>
+  </div>
+</aside>

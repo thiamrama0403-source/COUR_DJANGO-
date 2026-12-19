@@ -21,10 +21,15 @@
     {% block title %} App sante thies {% endblock %}
 </head>
 <body>
+    <nav class="navbar">
+        <ul>
+            <li><a href="{% url 'Home' %}">Accueil</a></li>
+            <li><a href="{% url 'etablissement_list' %}">Liste des etablissements</a></li>
+            <li><a href="{% url 'carte' %}">Carte interactive</a></li>
+        </ul>
+    </nav>
+
     {% block content %}
-
     {% endblock %}
-
-
 </body>
 </html>

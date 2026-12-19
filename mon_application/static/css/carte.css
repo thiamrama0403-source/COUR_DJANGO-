@@ -1,0 +1,268 @@
+  .carte-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 16px 40px;
+  }
+
+  .carte-header {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 28px 28px 22px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+    margin-bottom: 18px;
+    border-top: 5px solid #087F8C;
+  }
+
+  .carte-header h1 {
+    margin: 0 0 8px;
+    border: none;
+    padding: 0;
+    color: #123B52;
+    font-size: 30px;
+  }
+
+  .carte-header p {
+    margin: 0;
+    color: #4f6272;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .stats {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+  }
+
+  .stat {
+    background: #f4f9fa;
+    border: 1px solid #d9eaec;
+    border-radius: 10px;
+    padding: 10px 14px;
+    min-width: 160px;
+  }
+
+  .stat .label {
+    display: block;
+    font-size: 12px;
+    color: #5f7485;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+
+  .stat .value {
+    font-size: 22px;
+    font-weight: 700;
+    color: #123B52;
+  }
+
+  .carte-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 18px;
+    align-items: stretch;
+  }
+
+  .panel {
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+    padding: 20px;
+  }
+
+  .panel h2 {
+    font-size: 16px;
+    margin: 0 0 14px;
+    color: #123B52;
+    border-bottom: 2px solid #e8eff2;
+    padding-bottom: 10px;
+  }
+
+  .panel-section + .panel-section {
+    margin-top: 20px;
+  }
+
+  /* Override global li styles from style.css inside the map page */
+  .carte-page .filter-list,
+  .carte-page .legend-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .carte-page .filter-list li,
+  .carte-page .legend-list li {
+    background: transparent;
+    border: none;
+    border-left: none;
+    padding: 8px 0;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #2f4252;
+  }
+
+  .carte-page .filter-list li:hover,
+  .carte-page .legend-list li:hover {
+    background: transparent;
+    border-left-color: transparent;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .filter-list label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    width: 100%;
+  }
+
+  .filter-list input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #087F8C;
+    cursor: pointer;
+    flex: 0 0 auto;
+  }
+
+  .swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.15);
+    flex: 0 0 auto;
+  }
+
+  .swatch-commune {
+    width: 16px;
+    height: 12px;
+    border-radius: 3px;
+    background: rgba(8, 127, 140, 0.18);
+    border: 2px solid #087F8C;
+    box-shadow: none;
+  }
+
+  .count-badge {
+    margin-left: auto;
+    background: #eef5f7;
+    color: #355166;
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .filter-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .btn-filter {
+    border: 1px solid #cfdde3;
+    background: #f8fbfc;
+    color: #234054;
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .btn-filter:hover {
+    background: #edf6f7;
+    border-color: #9fc5ca;
+  }
+
+  .map-wrap {
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    min-height: 640px;
+  }
+
+  #map {
+    width: 100%;
+    height: 640px;
+    min-height: 640px;
+    background: #eef3f6;
+  }
+
+  .map-note {
+    padding: 10px 14px;
+    font-size: 12px;
+    color: #607586;
+    background: #fbfcfd;
+    border-top: 1px solid #e9eff3;
+  }
+
+  .popup-title {
+    font-weight: 700;
+    color: #123B52;
+    margin-bottom: 6px;
+    font-size: 14px;
+  }
+
+  .popup-meta {
+    margin: 0;
+    font-size: 12px;
+    color: #4f6272;
+    line-height: 1.7;
+  }
+
+  .popup-link {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 12px;
+    color: #087F8C;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .popup-link:hover {
+    text-decoration: underline;
+  }
+
+  .empty-state {
+    padding: 10px 0;
+    color: #6a7d8d;
+    font-size: 13px;
+  }
+
+  @media (max-width: 980px) {
+    .carte-layout {
+      grid-template-columns: 1fr;
+    }
+    .map-wrap,
+    #map {
+      min-height: 520px;
+      height: 520px;
+    }
+  }
+
+
+/* L?gende Leaflet */
+.info.legend {
+  background: rgba(255, 255, 255, 0.96);
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #d7e3e8;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  line-height: 1.9;
+  font-size: 13px;
+  color: #234054;
+}
+.info.legend strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #123B52;
+}
