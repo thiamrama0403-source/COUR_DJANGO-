@@ -1,7 +1,9 @@
-from django.shortcuts import render
-from mon_application.models import Etablissement
-from .forms import EtablissementForm ,EtablissementModelForm
-from django.shortcuts import redirect
+from django.shortcuts import render, redirect
+from django.urls import reverse
+import json
+
+from mon_application.models import Etablissement, Commune, Categorie
+from .forms import EtablissementForm, EtablissementModelForm
 
 
 
@@ -47,4 +49,56 @@ def creer_etablissement(request):
     else:
         form = EtablissementModelForm()
     return render(request,'creer_etablissement.html',{'form':form})
+
+
+def carte(request):
+    communes = Commune.objects.exclude(poly__isnull=True)
+    etablissements = (
+        Etablissement.objects.select_related('categorie', 'commune')
+        .exclude(geom__isnull=True)
+    )
+    categories = Categorie.objects.all().order_by('nom')
+
+    communes_geojson = {
+        "type": "FeatureCollection",
+        "features": [
+            {
+                "type": "Feature",
+                "geometry": json.loads(c.poly.geojson),
+                "properties": {
+                    "id": c.id,
+                    "nom": c.nom,
+                },
+            }
+            for c in communes
+        ],
+    }
+
+    etablissements_geojson = {
+        "type": "FeatureCollection",
+        "features": [
+            {
+                "type": "Feature",
+                "geometry": json.loads(e.geom.geojson),
+                "properties": {
+                    "id": e.id,
+                    "nom": e.nom,
+                    "categorie": e.categorie.nom if e.categorie_id else "Non renseignée",
+                    "categorie_id": e.categorie_id,
+                    "commune": e.commune.nom if e.commune_id else "Non renseignée",
+                    "detail_url": reverse("detail_etablissement", args=[e.id]),
+                },
+            }
+            for e in etablissements
+        ],
+    }
+
+    context = {
+        "communes_geojson": communes_geojson,
+        "etablissements_geojson": etablissements_geojson,
+        "categories": categories,
+        "nb_etablissements": etablissements.count(),
+        "nb_communes": communes.count(),
+    }
+    return render(request, "carte.html", context)
 
